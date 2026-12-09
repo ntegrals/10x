@@ -141,6 +141,8 @@ export function getImageModel(): string {
  * Check if a model supports vision/images
  */
 export function supportsVision(model: string): boolean {
+  if (model === 'minimax/minimax-m4') return true;
+
   const visionModels = [
     'google/gemini',
     'anthropic/claude-3',

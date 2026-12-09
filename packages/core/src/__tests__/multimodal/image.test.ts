@@ -220,6 +220,11 @@ describe('multimodal/image', () => {
       expect(supportsVision('openai/gpt-4-vision-preview')).toBe(true);
     });
 
+    test('recognizes the MiniMax M4 OpenRouter vision model', () => {
+      expect(supportsVision('minimax/minimax-m4')).toBe(true);
+      expect(supportsVision('minimax/minimax-m2.7')).toBe(false);
+    });
+
     test('rejects non-vision models', () => {
       expect(supportsVision('groq/llama-2-70b')).toBe(false);
       expect(supportsVision('openai/gpt-3.5-turbo')).toBe(false);
